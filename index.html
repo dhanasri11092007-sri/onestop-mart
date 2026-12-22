@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OneStop Mart — Everything You Need, One Stop Away</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Opening / Loading Screen -->
+<div id="splashScreen" class="splash-screen" role="status" aria-live="polite">
+    <div class="splash-card">
+        <div class="splash-logo-wrap">
+            <svg class="brand-svg splash-logo" viewBox="0 0 64 64" width="76" height="76" aria-hidden="true">
+                <defs>
+                    <linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#10b981"/>
+                        <stop offset="100%" stop-color="#0ea5e9"/>
+                    </linearGradient>
+                    <linearGradient id="splashGold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fbbf24"/>
+                        <stop offset="100%" stop-color="#f59e0b"/>
+                    </linearGradient>
+                </defs>
+                <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#splashGrad)"/>
+                <path d="M22 24 C22 16 42 16 42 24" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+                <rect x="16" y="24" width="32" height="24" rx="7" fill="#0f172a" fill-opacity="0.22" stroke="#ffffff" stroke-width="2.6"/>
+                <circle cx="32" cy="36" r="6.5" fill="none" stroke="url(#splashGold)" stroke-width="3.2"/>
+                <circle cx="44" cy="18" r="4.5" fill="url(#splashGold)"/>
+            </svg>
+        </div>
+        <h1 class="splash-title">OneStop Mart</h1>
+        <p class="splash-subtitle">Everything You Need, One Stop Away</p>
+        <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+        <span class="splash-status" id="splashStatusText">Loading fresh catalog &amp; deals...</span>
+    </div>
+</div>
+
+<!-- Sticky Navbar -->
+<header class="navbar">
+    <div class="container navbar-inner">
+        <a href="#home" class="brand-link" id="brandHomeBtn" aria-label="OneStop Mart Home">
+            <img src="images/logo.svg" alt="OneStop Mart Logo" class="brand-logo" width="38" height="38">
+            <div class="brand-text">
+                <span class="brand-name">OneStop Mart</span>
+                <span class="brand-tag">Online General Store</span>
+            </div>
+        </a>
+
+        <form id="searchForm" class="search-bar-wrap" role="search">
+            <div class="search-input-box">
+                <span class="search-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </span>
+                <input type="search" id="searchInput" class="search-input"
+                       placeholder="Search rice, lipstick, watches, chargers, honey..."
+                       aria-label="Search products by name, brand, or category">
+                <button type="button" id="voiceSearchBtn" class="voice-btn"
+                        title="Voice Search (with text fallback)" aria-label="Voice Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>
+                    </svg>
+                    <span class="voice-label">Voice</span>
+                </button>
+                <button type="submit" class="search-submit-btn">Search</button>
+            </div>
+        </form>
+
+        <nav class="nav-actions" aria-label="Main navigation">
+            <button type="button" class="nav-pill active" data-nav="home">Shop</button>
+            <button type="button" class="nav-pill" data-nav="tracking">Track Order</button>
+
+            <button type="button" id="notificationsBtn" class="icon-btn" title="Thank-You Notifications" aria-label="Notifications">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+                <span class="badge-dot hidden" id="notifBadge">0</span>
+            </button>
+
+            <button type="button" id="themeToggleBtn" class="icon-btn theme-btn" title="Toggle Light / Dark Theme" aria-label="Toggle theme">
+                <span id="themeIconSun" class="hidden">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                </span>
+                <span id="themeIconMoon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </span>
+                <span class="theme-text" id="themeLabel">Dark</span>
+            </button>
+
+            <button type="button" id="openCartBtn" class="cart-btn" aria-label="Open Cart">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                </svg>
+                <span>Cart</span>
+                <span class="cart-count" id="cartBadge">0</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Mobile quick bar -->
+    <div class="container mobile-nav-strip">
+        <button type="button" class="nav-pill-sm active" data-nav="home">Shop Catalog</button>
+        <button type="button" class="nav-pill-sm" data-nav="tracking">Track &amp; Orders</button>
+        <button type="button" class="nav-pill-sm" id="mobileFeaturedBtn">Featured</button>
+    </div>
+</header>
+
+<!-- Main Content Container -->
+<main class="container main-content">
+
+    <!-- ==================== HOME / CATALOG VIEW ==================== -->
+    <section id="homeView" class="view-section active">
+
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <div class="hero-copy">
+                <div class="hero-pill">
+                    <span class="pulse-dot"></span>
+                    Welcome Offer · First 3 Orders Discounted Automatically
+                </div>
+                <h2>Everyday Essentials to Smart Tech, All in <span class="gradient-text">One Stop</span>.</h2>
+                <p>Save <strong>15% on your 1st order</strong>, <strong>10% on your 2nd</strong>, and <strong>5% on your 3rd</strong> — enforced automatically at checkout using your phone number.</p>
+                <div class="hero-actions">
+                    <button type="button" class="btn btn-primary" id="heroShopBtn">Browse 30+ Products</button>
+                    <button type="button" class="btn btn-outline" data-nav="tracking">Track Existing Order</button>
+                </div>
+            </div>
+            <div class="hero-perks-grid">
+                <div class="perk-card">
+                    <span class="perk-val">15% · 10% · 5%</span>
+                    <span class="perk-label">First 3 Orders Bonus</span>
+                </div>
+                <div class="perk-card">
+                    <span class="perk-val">6 Categories</span>
+                    <span class="perk-label">Daily Needs to Electronics</span>
+                </div>
+                <div class="perk-card">
+                    <span class="perk-val">5-Stage Live</span>
+                    <span class="perk-label">Placed → Delivered Tracking</span>
+                </div>
+                <div class="perk-card">
+                    <span class="perk-val">COD &amp; GPay</span>
+                    <span class="perk-label">Cash or Demo GPay Flow</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Store Categories -->
+        <div class="section-block">
+            <div class="section-head">
+                <div>
+                    <h3>Shop by Category</h3>
+                    <p class="muted">Select a category to view only products in that department</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm hidden" id="clearCategoryBtn">Show All Categories</button>
+            </div>
+            <div id="categoryGrid" class="category-grid"></div>
+        </div>
+
+        <!-- Featured Products -->
+        <div class="section-block" id="featuredSection">
+            <div class="section-head">
+                <div>
+                    <h3>Featured Picks</h3>
+                    <p class="muted">Top-rated essentials handpicked across OneStop Mart</p>
+                </div>
+                <span class="section-chip">Curated Quality</span>
+            </div>
+            <div id="featuredGrid" class="product-grid"></div>
+        </div>
+
+        <!-- Full Catalog with Filters & Sorting -->
+        <div class="section-block" id="catalogSection">
+            <div class="section-head">
+                <div>
+                    <h3 id="catalogTitle">All Products</h3>
+                    <p class="muted" id="catalogSubtitle">Explore our complete collection</p>
+                </div>
+                <div class="results-meta">
+                    <span id="resultsCount" class="count-pill">0 products</span>
+                    <button type="button" class="btn btn-ghost btn-sm hidden" id="resetFiltersBtn">Reset All Filters</button>
+                </div>
+            </div>
+
+            <!-- Filter & Sort Toolbar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="filterCategory">Category</label>
+                    <select id="filterCategory" class="form-control">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterBrand">Brand</label>
+                    <select id="filterBrand" class="form-control">
+                        <option value="">All Brands</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterMinPrice">Min Price (₹)</label>
+                    <input type="number" id="filterMinPrice" class="form-control" placeholder="0" min="0">
+                </div>
+                <div class="filter-group">
+                    <label for="filterMaxPrice">Max Price (₹)</label>
+                    <input type="number" id="filterMaxPrice" class="form-control" placeholder="5000" min="0">
+                </div>
+                <div class="filter-group">
+                    <label for="filterRating">Min Rating</label>
+                    <select id="filterRating" class="form-control">
+                        <option value="">Any Rating</option>
+                        <option value="4.5">4.5★ &amp; above</option>
+                        <option value="4">4.0★ &amp; above</option>
+                        <option value="3">3.0★ &amp; above</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortSelect">Sort By</label>
+                    <select id="sortSelect" class="form-control">
+                        <option value="featured">Featured &amp; Top Rated</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="rating_desc">Customer Rating</option>
+                        <option value="name_asc">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="catalogGrid" class="product-grid"></div>
+            <div id="emptyCatalogState" class="empty-state hidden">
+                <h4>No matching products found</h4>
+                <p>Try clearing your search or adjusting price, brand, or rating filters.</p>
+                <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCT DETAIL VIEW ==================== -->
+    <section id="productDetailView" class="view-section hidden">
+        <div class="breadcrumb-bar">
+            <button type="button" class="btn btn-ghost btn-sm" id="backToCatalogBtn">← Back to Store</button>
+            <span class="muted" id="detailBreadcrumb"></span>
+        </div>
+        <div id="productDetailContent"></div>
+    </section>
+
+    <!-- ==================== CHECKOUT VIEW ==================== -->
+    <section id="checkoutView" class="view-section hidden">
+        <div class="breadcrumb-bar">
+            <button type="button" class="btn btn-ghost btn-sm" id="backFromCheckoutBtn">← Continue Shopping</button>
+            <h3>Secure Checkout</h3>
+        </div>
+
+        <div class="checkout-layout">
+            <form id="checkoutForm" class="card checkout-form-card" novalidate>
+                <h4>1. Customer &amp; Delivery Details</h4>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="coName">Full Name *</label>
+                        <input type="text" id="coName" class="form-control" required placeholder="e.g. Aarav Sharma">
+                    </div>
+                    <div class="form-field">
+                        <label for="coPhone">Phone Number * <span class="hint">(tracks your first-3-orders discount)</span></label>
+                        <div class="inline-input-btn">
+                            <input type="tel" id="coPhone" class="form-control" required placeholder="e.g. 9876543210">
+                            <button type="button" id="checkDiscountBtn" class="btn btn-outline btn-sm">Check Offer</button>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="coAge">Age *</label>
+                        <input type="number" id="coAge" class="form-control" required min="13" max="120" placeholder="e.g. 24">
+                    </div>
+                    <div class="form-field">
+                        <label for="coEmail">Email <span class="hint">(optional, for thank-you receipt)</span></label>
+                        <input type="email" id="coEmail" class="form-control" placeholder="e.g. aarav@example.com">
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <div class="label-row">
+                        <label for="coAddress">Delivery Address / Location *</label>
+                        <button type="button" id="detectLocationBtn" class="btn btn-ghost btn-xs">Use Current Location</button>
+                    </div>
+                    <textarea id="coAddress" class="form-control" rows="3" required
+                              placeholder="House/Flat No., Street, Area, Landmark, City &amp; PIN code"></textarea>
+                </div>
+
+                <div id="discountEligibilityBanner" class="discount-banner info">
+                    Enter your phone number to check your <strong>First 3 Orders Discount</strong> (15% / 10% / 5% off).
+                </div>
+
+                <h4 class="mt-lg">2. Payment Option</h4>
+                <div class="payment-options">
+                    <label class="payment-card selected" data-method="CASH_ON_DELIVERY">
+                        <input type="radio" name="paymentMethod" value="CASH_ON_DELIVERY" checked>
+                        <div class="payment-card-body">
+                            <strong>Cash on Delivery (COD)</strong>
+                            <span>Pay in cash or UPI upon doorstep arrival.</span>
+                        </div>
+                    </label>
+                    <label class="payment-card" data-method="GPAY_DEMO">
+                        <input type="radio" name="paymentMethod" value="GPAY_DEMO">
+                        <div class="payment-card-body">
+                            <strong>GPay <span class="demo-tag">Simulated Demo Flow</span></strong>
+                            <span>Interactive demo UPI flow — no real bank charge is made.</span>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- Simulated GPay Box -->
+                <div id="gpayDemoBox" class="gpay-demo-box hidden">
+                    <div class="gpay-demo-header">
+                        <span class="gpay-badge">GPay Demo</span>
+                        <span class="demo-warning-pill">Simulated Flow · No Real Money Charged</span>
+                    </div>
+                    <div class="form-field">
+                        <label for="gpayUpiInput">Demo UPI ID</label>
+                        <input type="text" id="gpayUpiInput" class="form-control" value="student.demo@okicici"
+                               placeholder="yourname@okicici">
+                    </div>
+                    <div class="gpay-auth-row">
+                        <button type="button" id="authorizeGpayBtn" class="btn btn-accent">
+                            Authorize Demo GPay Payment (<span id="gpayPayAmount">₹0.00</span>)
+                        </button>
+                        <span id="gpayStatusText" class="muted">Waiting for demo authorization</span>
+                    </div>
+                </div>
+
+                <div id="checkoutErrorBox" class="alert-error hidden"></div>
+
+                <button type="submit" id="placeOrderBtn" class="btn btn-primary btn-lg full-width mt-md">
+                    Place Order
+                </button>
+            </form>
+
+            <!-- Checkout Order Summary -->
+            <aside class="card checkout-summary-card">
+                <h4>Order Summary</h4>
+                <div id="checkoutItemsList" class="summary-items"></div>
+                <div class="summary-totals">
+                    <div class="summary-row"><span>Subtotal</span><strong id="coSubtotal">₹0.00</strong></div>
+                    <div class="summary-row discount-row">
+                        <span id="coDiscountLabel">First-3-Orders Discount</span>
+                        <strong id="coDiscountAmt">-₹0.00</strong>
+                    </div>
+                    <div class="summary-row"><span>Delivery</span><strong class="text-emerald">FREE</strong></div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row total-row"><span>Final Payable</span><strong id="coFinalTotal">₹0.00</strong></div>
+                    <div class="expected-date-note">
+                        Expected Delivery: <strong id="coExpectedDate">In 3 days</strong>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ==================== ORDER CONFIRMATION VIEW ==================== -->
+    <section id="confirmationView" class="view-section hidden">
+        <div id="confirmationContent"></div>
+    </section>
+
+    <!-- ==================== ORDER TRACKING & HISTORY VIEW ==================== -->
+    <section id="trackingView" class="view-section hidden">
+        <div class="section-head">
+            <div>
+                <h3>Order Tracking &amp; Delivery Status</h3>
+                <p class="muted">Track live stages from Order Placed → Packed → Sealed → Dispatched → Delivered</p>
+            </div>
+        </div>
+
+        <div class="card tracking-search-card">
+            <form id="trackSearchForm" class="track-search-form">
+                <input type="text" id="trackOrderInput" class="form-control"
+                       placeholder="Enter Order Code (e.g. OSM-20261216-XXXXX) or Phone Number">
+                <button type="submit" class="btn btn-primary">Track Order</button>
+                <button type="button" id="loadAllOrdersBtn" class="btn btn-outline">Show All Recent Orders</button>
+            </form>
+            <div id="recentOrderChips" class="recent-chips"></div>
+        </div>
+
+        <div id="trackingDetailContainer"></div>
+        <div id="ordersListContainer" class="orders-history-grid"></div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <img src="images/logo.svg" alt="OneStop Mart" width="32" height="32">
+            <div>
+                <strong>OneStop Mart</strong>
+                <p class="muted">Java Spring Boot REST API + JPA/Hibernate Capstone Storefront</p>
+            </div>
+        </div>
+        <div class="footer-links">
+            <span>Simulated Demo Features: GPay Demo Flow &amp; SMS/Email Thank-You Notifications</span>
+        </div>
+    </div>
+</footer>
+
+<!-- Slide-Over Cart Drawer -->
+<div id="drawerBackdrop" class="backdrop hidden"></div>
+<aside id="cartDrawer" class="drawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+        <h3>Your Cart (<span id="drawerCartCount">0</span>)</h3>
+        <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close Cart">✕</button>
+    </div>
+    <div id="cartItemsContainer" class="drawer-body"></div>
+    <div class="drawer-footer">
+        <div class="drawer-summary-line">
+            <span>Subtotal</span>
+            <strong id="drawerSubtotal">₹0.00</strong>
+        </div>
+        <p class="drawer-discount-tip">First 3 orders get 15%, 10%, and 5% off at checkout!</p>
+        <div class="drawer-actions">
+            <button type="button" id="clearCartBtn" class="btn btn-ghost btn-sm">Clear Cart</button>
+            <button type="button" id="proceedCheckoutBtn" class="btn btn-primary">Proceed to Checkout →</button>
+        </div>
+    </div>
+</aside>
+
+<!-- Notifications Drawer -->
+<aside id="notificationsDrawer" class="drawer" aria-label="Notifications">
+    <div class="drawer-header">
+        <h3>Thank-You Notifications</h3>
+        <button type="button" id="closeNotifBtn" class="icon-btn" aria-label="Close Notifications">✕</button>
+    </div>
+    <div class="notif-banner-note">
+        Simulated SMS &amp; Email thank-you messages generated on order placement and delivery.
+    </div>
+    <div id="notificationsList" class="drawer-body"></div>
+</aside>
+
+<!-- Voice Search Fallback / Listening Modal -->
+<div id="voiceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h4 id="voiceModalTitle">Voice Search</h4>
+            <button type="button" id="closeVoiceModalBtn" class="icon-btn">✕</button>
+        </div>
+        <div id="voiceModalBody"></div>
+    </div>
+</div>
+
+<!-- Order Cancellation Modal -->
+<div id="cancelModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h4 id="cancelModalTitle">Cancel Order</h4>
+            <button type="button" id="closeCancelModalBtn" class="icon-btn">✕</button>
+        </div>
+        <p class="muted">Orders can be cancelled anytime before Dispatch. Stock will be restored and your first-3-orders discount slot remains preserved.</p>
+        <div class="form-field mt-sm">
+            <label for="cancelReasonInput">Cancellation Reason</label>
+            <input type="text" id="cancelReasonInput" class="form-control"
+                   placeholder="e.g. Changed delivery address or ordered by mistake">
+        </div>
+        <div class="modal-actions">
+            <button type="button" id="keepOrderBtn" class="btn btn-outline">Keep Order</button>
+            <button type="button" id="confirmCancelOrderBtn" class="btn btn-danger">Confirm Cancellation</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
